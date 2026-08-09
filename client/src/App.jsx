@@ -1,122 +1,89 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
+import { SmoothScrollWrapper } from './components/layout/SmoothScrollWrapper';
+import { Navbar } from './components/layout/Navbar';
+import { Hero } from './components/sections/Hero';
+import { About } from './components/sections/About';
+import { Projects } from './components/sections/Projects';
+import { TechStack } from './components/sections/TechStack';
+import { Experience } from './components/sections/Experience';
+import { Testimonials } from './components/sections/Testimonials';
+import { Contact } from './components/sections/Contact';
+import { ProjectModal } from './components/common/ProjectModal';
+import { Toast } from './components/common/Toast';
+import { Footer } from './components/layout/Footer';
+import { CustomCursor } from './components/ui/CustomCursor';
+import { AuroraBackground } from './components/ui/AuroraBackground';
+import { FloatingDock } from './components/layout/FloatingDock';
 
-function App() {
-  const [count, setCount] = useState(0)
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 10 * 60 * 1000,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
+export function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <Helmet>
+          <title>Computer Science Student & Full-Stack Developer | Portfolio</title>
+          <meta
+            name="description"
+            content="Portfolio of a Computer Science Student & Full-Stack Developer specializing in React 19, Node.js, Express, MongoDB, GSAP, Lenis, and modern Web Engineering."
+          />
+          <meta name="keywords" content="Computer Science, Student Developer, React 19, Node.js, Express, MongoDB, GSAP, Lenis, TailwindCSS, Portfolio" />
+          <meta property="og:title" content="Computer Science Student & Full-Stack Developer" />
+          <meta property="og:description" content="Production-grade web applications & interactive modern frontends." />
+          <meta property="og:type" content="website" />
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Student Developer',
+              jobTitle: 'Full-Stack Developer & CS Student',
+              knowsAbout: ['React 19', 'Node.js', 'Express', 'MongoDB', 'GSAP', 'Lenis', 'TailwindCSS'],
+            })}
+          </script>
+        </Helmet>
 
-      <div className="ticks"></div>
+        {/* Custom Animated Dual-Ring Cursor */}
+        <CustomCursor />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <SmoothScrollWrapper>
+          <AuroraBackground className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans selection:bg-[var(--accent-primary)]/30 selection:text-[var(--accent-primary)]">
+            {/* Sticky Navigation Header */}
+            <Navbar />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            {/* Main Page Sections */}
+            <main id="main-content">
+              <Hero />
+              <About />
+              <Projects />
+              <TechStack />
+              <Experience />
+              <Testimonials />
+              <Contact />
+            </main>
+
+            {/* Interactive Floating Capsule Dock */}
+            <FloatingDock />
+
+            {/* Interactive Overlay Utilities */}
+            <ProjectModal />
+            <Toast />
+
+            {/* Global Footer */}
+            <Footer />
+          </AuroraBackground>
+        </SmoothScrollWrapper>
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
 }
 
-export default App
+export default App;
