@@ -45,7 +45,7 @@ export const About = () => {
             About Me
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-secondary)]">
-            I am a Computer Science student dedicated to building high-performance web applications and mastering modern full-stack software engineering.
+            I am a Computer Science in AI&MLstudent dedicated to building high-performance web applications and mastering modern full-stack software engineering.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const About = () => {
               Bridging Academic CS Foundations with Production Full-Stack Development
             </h3>
             <p className="text-[var(--text-secondary)] leading-relaxed text-base sm:text-lg">
-              As a Computer Science student, I specialize in building full-stack web applications using React 19, Node.js, Express, and MongoDB. I focus on clean software architecture, database design, REST API security, and responsive UI engineering.
+              As a Computer Science student, I specialize in building full-stack web applications using React 19, Node.js, Python, AI&ML and MongoDB. I focus on clean software architecture, database design, REST API security, and responsive UI engineering.
             </p>
             <p className="text-[var(--text-secondary)] leading-relaxed text-base sm:text-lg">
               I am actively seeking Software Engineering internships and entry-level full-stack roles where I can contribute to impactful software projects while continuing to expand my technical craftsmanship.

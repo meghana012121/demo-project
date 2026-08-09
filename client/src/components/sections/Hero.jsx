@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { FaArrowRight, FaDownload, FaGithub, FaLinkedin, FaRocket, FaCheckCircle } from 'react-icons/fa';
 import { SiReact, SiNodedotjs, SiMongodb, SiTailwindcss, SiExpress, SiJavascript } from 'react-icons/si';
+import profileImage from '../../assets/meghana.png';
 
 export const Hero = () => {
   const heroRef = useRef(null);
@@ -36,6 +37,21 @@ export const Hero = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8"
+        >
+          <div className="relative inline-flex items-center justify-center p-2 rounded-full bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-cyan-500/20 border border-[var(--border-color)] shadow-2xl shadow-indigo-500/10">
+            <img
+              src={profileImage}
+              alt="Profile"
+              className="h-32 w-32 sm:h-40 sm:w-40 rounded-full object-cover ring-4 ring-white/10"
+            />
+          </div>
+        </motion.div>
+
         {/* Availability Pill */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -67,8 +83,8 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-lg sm:text-xl md:text-2xl text-[var(--text-secondary)] max-w-3xl mb-10 font-normal leading-relaxed"
         >
-          Computer Science Student & Full-Stack Developer specializing in <span className="text-[var(--text-primary)] font-medium">React 19</span>,{' '}
-          <span className="text-[var(--text-primary)] font-medium">Node.js</span>, <span className="text-[var(--text-primary)] font-medium">Express</span>,{' '}
+          I’m a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. I’m currently developing my skills in <span className="text-[var(--text-primary)] font-medium">React 19</span>,{' '}
+          <span className="text-[var(--text-primary)] font-medium">Node.js</span>, <span className="text-[var(--text-primary)] font-medium">Python</span>,{' '}
           <span className="text-[var(--text-primary)] font-medium">MongoDB</span>, and modern web animations with GSAP & Lenis.
         </motion.p>
 

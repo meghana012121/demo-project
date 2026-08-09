@@ -78,7 +78,7 @@ export const Contact = () => {
                       href="mailto:contact@developerportfolio.com"
                       className="text-base font-semibold text-[var(--text-primary)] hover:text-indigo-400 transition-colors"
                     >
-                      contact@developerportfolio.com
+                      atthapurammeghana@gmail.com
                     </a>
                   </div>
                 </div>
@@ -90,7 +90,7 @@ export const Contact = () => {
                   <div>
                     <span className="text-xs text-[var(--text-muted)] font-mono uppercase block">Location</span>
                     <span className="text-base font-semibold text-[var(--text-primary)]">
-                      San Francisco, CA / Remote Worldwide
+                      Telangana, Hyderabad / Remote Worldwide
                     </span>
                   </div>
                 </div>

@@ -67,7 +67,7 @@ export const Navbar = () => {
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-lg tracking-tight gradient-text">
-              DevPortfolio<span className="text-indigo-500">.</span>
+              Portfolio<span className="text-indigo-500">.</span>
             </span>
             <span className="text-[10px] text-[var(--text-muted)] tracking-widest uppercase font-mono">
               CS Student & Developer

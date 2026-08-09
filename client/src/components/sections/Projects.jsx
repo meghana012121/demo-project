@@ -40,7 +40,7 @@ export const Projects = () => {
             Featured Projects
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-secondary)]">
-            Explore web applications built with React 19, Node.js, Express, MongoDB, and modern motion engines.
+            Explore web applications built with React 19, Node.js, Python, MongoDB, and modern motion engines.
           </p>
         </div>
 
